@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>YouTube Playback Test</title></head>
+<body style="font-family:Arial;padding:30px;background:#111;color:#fff">
+<h2>YouTube playback test</h2>
+<p>Click Play. If this plays, the YouTube IFrame API is working in your browser.</p>
+<div id="player"></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+function onYouTubeIframeAPIReady(){
+  new YT.Player('player',{
+    width:'640',height:'360',videoId:'4Xed9hB007Y',
+    playerVars:{playsinline:1,rel:0},
+    events:{onReady:e=>console.log('READY'),onError:e=>alert('YouTube error code: '+e.data)}
+  });
+}
+</script>
+</body>
+</html>
